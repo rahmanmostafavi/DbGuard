@@ -26,7 +26,9 @@ def open_connection() -> Iterator[object]:
     try:
         import pyodbc
     except ImportError as exc:
-        raise RuntimeError("pyodbc is required. Install project dependencies with uv sync.") from exc
+        raise RuntimeError(
+            "pyodbc is required. Install project dependencies with uv sync."
+        ) from exc
 
     connection = pyodbc.connect(get_connection_string(), timeout=10)
     try:
