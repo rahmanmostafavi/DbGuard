@@ -60,7 +60,10 @@ def check_duplicate_indexes() -> list[Finding]:
         lambda: defaultdict(list)
     )
     for row in sqlserver.fetch_index_definitions():
-        schema, table, index, unique, index_type, filter_def, ordinal, column, included, descending = row
+        (
+            schema, table, index, unique, index_type, filter_def,
+            ordinal, column, included, descending,
+        ) = row
         definitions[(schema, table, unique, index_type, filter_def)][index].append(
             (ordinal, column, included, descending)
         )
