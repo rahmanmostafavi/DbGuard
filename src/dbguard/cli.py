@@ -1,4 +1,5 @@
 """Command-line entry point."""
+from pathlib import Path
 
 import typer
 from rich.console import Console
@@ -6,17 +7,29 @@ from rich.table import Table
 
 from dbguard.core.auditor import run_audit
 from dbguard.database.sqlserver import fetch_server_and_database
+from dbguard.reports.export import write_html_report, write_json_report
 
 app = typer.Typer(help="Read-only SQL Server database health auditor.")
 console = Console()
 
 
 @app.command()
-def audit() -> None:
+def audit(
+    json_out: Path | None = typer.Option(
+        None, "--json", help="Write a JSON report to this path."
+    ),
+    html_out: Path | None = typer.Option(
+        None, "--html", help="Write a standalone HTML report to this path."
+    ),
+) -> None:
     """Run the configured SQL Server audit."""
     try:
         server_name, database_name = fetch_server_and_database()
         report = run_audit(server_name, database_name)
+        if json_out:
+            write_json_report(report, json_out)
+        if html_out:
+            write_html_report(report, html_out)
     except Exception as exc:
         console.print(f"[bold red]Audit failed:[/bold red] {exc}")
         raise typer.Exit(code=1) from exc
@@ -35,6 +48,10 @@ def audit() -> None:
         )
     console.print(table)
     console.print(f"Health score: [bold]{report.health_score}/100[/bold]")
+    if json_out:
+        console.print(f"JSON report: {json_out}")
+    if html_out:
+        console.print(f"HTML report: {html_out}")
 
 
 if __name__ == "__main__":
