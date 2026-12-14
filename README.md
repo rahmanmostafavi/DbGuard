@@ -16,13 +16,26 @@ DbGuard inspects database metadata, identifies structural and configuration risk
 
 See [docs/rules.md](docs/rules.md) for rule IDs, severity, interpretation, and permissions notes.
 
-## Planned product milestones
+## Interfaces and reports
 
-- [x] SQL Server metadata audit foundation
-- [x] Structural and database-option checks
-- [ ] JSON and HTML reports
-- [ ] Windows desktop application
-- [ ] Windows executable packaging
+CLI audit:
+
+    uv run dbguard audit
+
+Export reports:
+
+    uv run dbguard audit --json reports/audit.json --html reports/audit.html
+
+Windows desktop app (requires the desktop extra):
+
+    uv sync --extra desktop --extra dev
+    uv run dbguard-gui
+
+The desktop app accepts a SQL Server connection string for the current audit only. It does not save credentials in application settings or reports.
+
+## Windows executable
+
+The GitHub Actions workflow named **Build Windows Desktop** builds a Windows desktop application on pushes to main, tags beginning with v, or manual dispatch. Download the DbGuard-Windows artifact from the workflow run. The build is a folder-based PyInstaller distribution; run DbGuard.exe from the extracted folder.
 
 ## Requirements
 
@@ -35,13 +48,9 @@ See [docs/rules.md](docs/rules.md) for rule IDs, severity, interpretation, and p
 
     uv sync --extra dev
 
-Set DBGUARD_SQLSERVER_CONNECTION_STRING in your environment. PowerShell example:
+Set DBGUARD_SQLSERVER_CONNECTION_STRING in your environment for CLI use. PowerShell example:
 
     $env:DBGUARD_SQLSERVER_CONNECTION_STRING = "DRIVER={ODBC Driver 18 for SQL Server};SERVER=localhost;DATABASE=YourDatabase;Trusted_Connection=yes;TrustServerCertificate=yes"
-
-Run an audit:
-
-    uv run dbguard audit
 
 Run tests:
 
