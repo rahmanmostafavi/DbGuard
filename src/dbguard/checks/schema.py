@@ -14,7 +14,8 @@ def check_tables_without_primary_key() -> list[Finding]:
             object_name=table_name,
             recommendation=(
                 "Review whether the table needs a stable unique identifier. "
-                "Add a primary key only after validating existing data and application dependencies."
+                "Add a primary key only after validating existing data and "
+                "application dependencies."
             ),
         )
         for table_name in sqlserver.fetch_tables_without_primary_key()
@@ -33,7 +34,8 @@ def check_disabled_indexes() -> list[Finding]:
                 severity=Severity.MEDIUM,
                 object_name=object_name,
                 recommendation=(
-                    "Check why the index was disabled and assess workload impact before rebuilding it."
+                    "Check why the index was disabled and assess workload impact "
+                    "before rebuilding it."
                 ),
             )
         )
