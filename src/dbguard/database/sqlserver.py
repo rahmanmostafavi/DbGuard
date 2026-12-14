@@ -62,7 +62,7 @@ def fetch_foreign_keys() -> list[tuple[str, str, str, bool, bool]]:
 def fetch_index_definitions() -> list[tuple]:
     """Return index columns used to identify structurally identical indexes."""
     query = """
-        SELECT s.name, t.name, i.name, i.is_unique, i.filter_definition,
+        SELECT s.name, t.name, i.name, i.is_unique, i.type, i.filter_definition,
                ic.key_ordinal, c.name, ic.is_included_column, ic.is_descending_key
         FROM sys.indexes AS i
         INNER JOIN sys.tables AS t ON t.object_id = i.object_id
@@ -76,9 +76,9 @@ def fetch_index_definitions() -> list[tuple]:
         ORDER BY s.name, t.name, i.name, ic.key_ordinal, ic.index_column_id;
     """
     return [
-        (str(r[0]), str(r[1]), str(r[2]), bool(r[3]),
-         str(r[4]) if r[4] is not None else None, int(r[5]),
-         str(r[6]), bool(r[7]), bool(r[8]))
+        (str(r[0]), str(r[1]), str(r[2]), bool(r[3]), int(r[4]),
+         str(r[5]) if r[5] is not None else None, int(r[6]),
+         str(r[7]), bool(r[8]), bool(r[9]))
         for r in _fetch_all(query)
     ]
 
