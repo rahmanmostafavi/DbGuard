@@ -60,13 +60,13 @@ def check_duplicate_indexes() -> list[Finding]:
         lambda: defaultdict(list)
     )
     for row in sqlserver.fetch_index_definitions():
-        schema, table, index, unique, filter_def, ordinal, column, included, descending = row
-        definitions[(schema, table, unique, filter_def)][index].append(
+        schema, table, index, unique, index_type, filter_def, ordinal, column, included, descending = row
+        definitions[(schema, table, unique, index_type, filter_def)][index].append(
             (ordinal, column, included, descending)
         )
 
     findings: list[Finding] = []
-    for (schema, table, unique, filter_def), indexes in definitions.items():
+    for (schema, table, unique, index_type, filter_def), indexes in definitions.items():
         signatures: dict[tuple, list[str]] = defaultdict(list)
         for index, columns in indexes.items():
             keys = tuple(sorted(
@@ -90,6 +90,6 @@ def check_duplicate_indexes() -> list[Finding]:
                 Severity.MEDIUM, f"[{schema}].[{table}]",
                 "Review index usage and constraints; remove an index only after "
                 "confirming dependencies and workload impact.",
-                {"indexes": ", ".join(names), "unique": unique, "filter": filter_def},
+                {"indexes": ", ".join(names), "unique": unique,\n                 "index_type": index_type, "filter": filter_def},
             ))
     return findings
