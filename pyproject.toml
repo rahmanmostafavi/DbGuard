@@ -13,7 +13,8 @@ desktop = ["PySide6>=6.8.0"]
 dev = ["pytest>=8.3.0", "pytest-cov>=6.0.0", "ruff>=0.8.0", "pyinstaller>=6.11.0"]
 
 [project.scripts]
-dbguard = "dbguard.cli:app"\ndbguard-gui = "dbguard.gui.app:main"
+dbguard = "dbguard.cli:app"
+dbguard-gui = "dbguard.gui.app:main"
 
 [build-system]
 requires = ["hatchling"]
