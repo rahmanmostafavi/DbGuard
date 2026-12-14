@@ -27,7 +27,9 @@ def check_database_options() -> list[Finding]:
         findings.append(Finding(
             "SQL009", "PAGE_VERIFY is not CHECKSUM",
             f"PAGE_VERIFY is configured as {page_verify}.", Severity.MEDIUM,
-            recommendation="Use PAGE_VERIFY CHECKSUM unless a documented compatibility reason prevents it.",
+            recommendation=(
+                "Use PAGE_VERIFY CHECKSUM unless a documented compatibility reason prevents it."
+            ),
             evidence={"page_verify": page_verify},
         ))
     return findings
