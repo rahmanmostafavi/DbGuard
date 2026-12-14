@@ -60,7 +60,9 @@ class DbGuardWindow(QMainWindow):
 
         root = QWidget()
         layout = QVBoxLayout(root)
-        layout.addWidget(QLabel("SQL Server connection string (kept in memory for this audit only):"))
+        layout.addWidget(QLabel(
+            "SQL Server connection string (kept in memory for this audit only):"
+        ))
 
         self.connection_input = QLineEdit()
         self.connection_input.setEchoMode(QLineEdit.EchoMode.Password)
@@ -107,7 +109,9 @@ class DbGuardWindow(QMainWindow):
     def start_audit(self) -> None:
         connection_string = self.connection_input.text().strip()
         if not connection_string:
-            QMessageBox.warning(self, "Connection required", "Enter a SQL Server connection string.")
+            QMessageBox.warning(
+                self, "Connection required", "Enter a SQL Server connection string."
+            )
             return
         self.audit_button.setEnabled(False)
         self.json_button.setEnabled(False)
