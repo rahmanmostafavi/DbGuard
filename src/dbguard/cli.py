@@ -11,16 +11,14 @@ from dbguard.reports.export import write_html_report, write_json_report
 
 app = typer.Typer(help="Read-only SQL Server database health auditor.")
 console = Console()
+JSON_OPTION = typer.Option(None, "--json", help="Write a JSON report to this path.")
+HTML_OPTION = typer.Option(None, "--html", help="Write a standalone HTML report to this path.")
 
 
 @app.command()
 def audit(
-    json_out: Path | None = typer.Option(
-        None, "--json", help="Write a JSON report to this path."
-    ),
-    html_out: Path | None = typer.Option(
-        None, "--html", help="Write a standalone HTML report to this path."
-    ),
+    json_out: Path | None = JSON_OPTION,
+    html_out: Path | None = HTML_OPTION,
 ) -> None:
     """Run the configured SQL Server audit."""
     try:
