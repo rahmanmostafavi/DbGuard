@@ -90,6 +90,7 @@ def check_duplicate_indexes() -> list[Finding]:
                 Severity.MEDIUM, f"[{schema}].[{table}]",
                 "Review index usage and constraints; remove an index only after "
                 "confirming dependencies and workload impact.",
-                {"indexes": ", ".join(names), "unique": unique,\n                 "index_type": index_type, "filter": filter_def},
+                {"indexes": ", ".join(names), "unique": unique,
+                 "index_type": index_type, "filter": filter_def},
             ))
     return findings
