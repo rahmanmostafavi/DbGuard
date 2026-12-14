@@ -1,0 +1,32 @@
+name: Build Windows Desktop
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    tags: ["v*"]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - name: Set up Python
+        run: uv python install 3.12
+      - name: Install desktop and build dependencies
+        run: uv sync --extra desktop --extra dev
+      - name: Build Windows application
+        run: >-
+          uv run pyinstaller --noconfirm --clean --windowed
+          --name DbGuard --collect-all PySide6 --collect-all shiboken6
+          --hidden-import pyodbc src/dbguard/gui/launcher.py
+      - name: Upload Windows application
+        uses: actions/upload-artifact@v4
+        with:
+          name: DbGuard-Windows
+          path: dist/DbGuard/
+          if-no-files-found: error
+          retention-days: 14
